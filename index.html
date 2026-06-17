@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende JSON UI de Minecraft Bedrock · Guía fácil</title>
+<meta name="description" content="Guía completa, fácil y sencilla para aprender JSON UI de Minecraft Bedrock: elementos, propiedades, anclas, variables, bindings y el HUD.">
+<style>
+  :root{
+    --bg:#1a1c22;
+    --bg2:#23262e;
+    --panel:#2b2f3a;
+    --panel2:#343948;
+    --ink:#e7e9ee;
+    --muted:#9aa3b2;
+    --grass:#5fbf3f;
+    --grass-dark:#3d8b27;
+    --dirt:#8b5a2b;
+    --gold:#f5c542;
+    --diamond:#4fd9d2;
+    --redstone:#e0443e;
+    --border:#11131a;
+    --code-bg:#15171d;
+    --line:#3a3f4d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+  }
+  /* ====== Tipografía pixelada para títulos ====== */
+  .pixel{
+    font-family:'Courier New',monospace;
+    font-weight:bold;
+    letter-spacing:1px;
+    text-shadow:2px 2px 0 var(--border);
+  }
+
+  /* ====== Layout ====== */
+  .layout{display:flex;min-height:100vh}
+  nav.side{
+    width:260px;
+    flex:0 0 260px;
+    background:var(--bg2);
+    border-right:4px solid var(--border);
+    padding:0;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+  }
+  nav.side .brand{
+    padding:18px 16px;
+    background:linear-gradient(180deg,var(--grass),var(--grass-dark));
+    border-bottom:4px solid var(--border);
+    color:#fff;
+  }
+  nav.side .brand h1{
+    margin:0;
+    font-size:18px;
+  }
+  nav.side .brand span{font-size:12px;opacity:.9}
+  nav.side a{
+    display:block;
+    padding:9px 16px 9px 20px;
+    color:var(--muted);
+    text-decoration:none;
+    border-left:4px solid transparent;
+    font-size:14px;
+  }
+  nav.side a:hover{background:var(--panel);color:var(--ink);border-left-color:var(--grass)}
+  nav.side .sec-label{
+    padding:14px 16px 4px;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--gold);
+    font-weight:bold;
+  }
+
+  main{flex:1;min-width:0;max-width:980px;margin:0 auto;padding:0 28px 80px}
+
+  header.hero{
+    margin:0 -28px 30px;
+    padding:54px 40px;
+    background:
+      linear-gradient(rgba(20,22,28,.78),rgba(20,22,28,.92)),
+      repeating-linear-gradient(45deg,#2c3340 0 12px,#262c38 12px 24px);
+    border-bottom:6px solid var(--grass-dark);
+    text-align:center;
+  }
+  header.hero h1{font-size:38px;margin:0 0 10px;color:#fff}
+  header.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+  .badges{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:2px solid var(--border);padding:5px 12px;border-radius:4px;font-size:13px;color:var(--diamond)}
+
+  section{margin:48px 0;scroll-margin-top:20px}
+  h2{
+    font-size:26px;
+    color:var(--grass);
+    border-bottom:3px solid var(--line);
+    padding-bottom:8px;
+    margin-bottom:6px;
+  }
+  h2 .num{
+    display:inline-block;
+    background:var(--grass);
+    color:#11240a;
+    font-size:15px;
+    padding:1px 9px;
+    border-radius:4px;
+    margin-right:10px;
+    vertical-align:middle;
+  }
+  h3{color:var(--gold);font-size:19px;margin-top:30px}
+  h4{color:var(--diamond);font-size:16px;margin-bottom:4px}
+  a{color:var(--diamond)}
+  code{
+    background:var(--code-bg);
+    padding:2px 6px;
+    border-radius:4px;
+    font-family:'Courier New',monospace;
+    font-size:.92em;
+    color:var(--gold);
+  }
+  pre{
+    background:var(--code-bg);
+    border:2px solid var(--border);
+    border-left:5px solid var(--grass);
+    border-radius:6px;
+    padding:16px 18px;
+    overflow-x:auto;
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  pre code{background:none;padding:0;color:var(--ink)}
+  /* coloreado simple de JSON */
+  .k{color:#9cdcfe}      /* keys */
+  .s{color:#ce9178}      /* strings */
+  .n{color:#b5cea8}      /* numbers */
+  .b{color:#569cd6}      /* booleans */
+  .c{color:#6a9955;font-style:italic} /* comentarios */
+  .p{color:#d4d4d4}      /* puntuación */
+  .at{color:#dcdcaa}     /* @namespace / # / $ */
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--gold)}
+  tr:nth-child(even) td{background:var(--bg2)}
+
+  .card{
+    background:var(--panel);
+    border:2px solid var(--border);
+    border-radius:8px;
+    padding:18px 20px;
+    margin:16px 0;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+  .note,.tip,.warn{
+    border-radius:6px;
+    padding:12px 16px;
+    margin:16px 0;
+    border-left:5px solid;
+    font-size:14.5px;
+  }
+  .note{background:#1c2a3a;border-color:var(--diamond)}
+  .tip{background:#1f2e1a;border-color:var(--grass)}
+  .warn{background:#3a241c;border-color:var(--redstone)}
+  .note b,.tip b,.warn b{color:#fff}
+
+  /* ====== Diagrama del HUD ====== */
+  .hud{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:linear-gradient(180deg,#7ec0ff 0%,#9fd2ff 55%,#6aa84f 55%,#4e7a39 100%);
+    border:4px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    font-size:12px;
+  }
+  .hud .tag{
+    position:absolute;
+    background:rgba(0,0,0,.62);
+    border:2px solid rgba(255,255,255,.35);
+    color:#fff;
+    padding:3px 7px;
+    border-radius:5px;
+    cursor:default;
+    transition:transform .12s,background .12s;
+    white-space:nowrap;
+  }
+  .hud .tag:hover{transform:scale(1.08);background:var(--grass-dark);z-index:5}
+  .hud .tag small{display:block;color:#cfe8ff;font-size:10px;font-family:'Courier New',monospace}
+  .hud .crosshair{
+    top:42%;left:50%;transform:translate(-50%,-50%);
+    width:22px;height:22px;border:2px solid #fff;border-radius:0;
+    background:transparent;display:flex;align-items:center;justify-content:center;
+  }
+  .hud .crosshair::before{content:"+";color:#fff;font-size:20px;line-height:1}
+  .hotbar-demo{
+    bottom:5%;left:50%;transform:translateX(-50%);
+    display:flex;gap:3px;
+  }
+  .hotbar-demo .slot{
+    width:30px;height:30px;background:rgba(0,0,0,.45);
+    border:2px solid rgba(255,255,255,.4);border-radius:3px;
+  }
+  .hotbar-demo .slot.sel{border-color:#fff;box-shadow:0 0 0 2px #fff}
+
+  /* ====== Maquetas de menús (estilo servidor) ====== */
+  .mc-scene{
+    background:
+      linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.45)),
+      repeating-linear-gradient(90deg,#6b4a2b 0 26px,#5e4124 26px 52px),
+      repeating-linear-gradient(0deg,#6b4a2b 0 26px,#5e4124 26px 52px);
+    background-blend-mode:normal,multiply,normal;
+    padding:26px;
+    border:4px solid var(--border);
+    border-radius:8px;
+    margin:16px 0;
+    display:flex;
+    justify-content:center;
+  }
+  .mc-window{
+    background:rgba(15,16,20,.92);
+    border:3px solid #000;
+    border-radius:4px;
+    width:100%;
+    max-width:520px;
+    box-shadow:0 0 0 2px rgba(255,255,255,.08), 0 8px 30px rgba(0,0,0,.6);
+    overflow:hidden;
+    font-family:'Courier New',monospace;
+  }
+  .mc-titlebar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px;
+    border-bottom:2px solid rgba(255,255,255,.12);
+  }
+  .mc-titlebar h5{
+    margin:0;color:#fff;font-size:16px;letter-spacing:2px;
+    text-shadow:2px 2px 0 #000;font-weight:bold;
+  }
+  .mc-x{
+    color:#fff;border:2px solid rgba(255,255,255,.3);
+    width:24px;height:24px;border-radius:4px;display:flex;
+    align-items:center;justify-content:center;font-size:14px;
+  }
+  .mc-desc{color:#5fd3ff;font-size:12.5px;padding:12px 16px;line-height:1.5;text-shadow:1px 1px 0 #000}
+  .mc-body{padding:6px 16px 16px}
+  .mc-btn-list{display:flex;flex-direction:column;gap:8px}
+  .mc-btn{
+    background:linear-gradient(180deg,#3a3f4d,#2a2e3a);
+    border:2px solid #000;border-radius:4px;
+    padding:10px 14px;color:#fff;text-align:center;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+    text-shadow:1px 1px 0 #000;font-size:13px;
+  }
+  .mc-btn.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+  .mc-btn.pink{border-color:#e06ab5;box-shadow:0 0 0 2px rgba(224,106,181,.5)}
+  .mc-btn small{display:block;color:#aab2c0;font-size:11px;margin-top:2px}
+  .mc-btn.cta{background:linear-gradient(180deg,#5fbf3f,#3d8b27);border-color:#1d4a12;font-size:15px;letter-spacing:1px;width:160px;margin:4px auto 0}
+  .mc-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mc-tile{
+    background:rgba(255,255,255,.05);
+    border:2px solid #000;border-radius:5px;
+    padding:14px 8px;text-align:center;color:#fff;text-shadow:1px 1px 0 #000;
+  }
+  .mc-tile.sel{border-color:#b56cff;box-shadow:0 0 0 2px #b56cff}
+  .mc-tile .ico{font-size:30px;display:block;margin-bottom:6px}
+  .mc-tile b{font-size:12px;letter-spacing:1px}
+  .mc-tile small{display:block;color:#cfa6ff;font-size:10px;margin-top:3px}
+  .mc-twocol{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+  @media(max-width:560px){.mc-twocol{grid-template-columns:1fr}.mc-grid3{grid-template-columns:1fr}}
+  .mc-side{background:rgba(255,255,255,.04);border:2px solid #000;border-radius:5px;padding:12px;color:#cfe8ff;font-size:12px;line-height:1.5}
+  .mc-imgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:2px solid #000;border-radius:5px;overflow:hidden;margin-bottom:4px}
+  .mc-imgrid-cell{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .figcap{text-align:center;color:var(--muted);font-size:12px;margin-top:-8px;margin-bottom:14px;font-style:italic}
+
+  /* ====== Bloques interactivos ====== */
+  details{
+    background:var(--panel);
+    border:2px solid var(--border);
+    border-radius:6px;
+    margin:12px 0;
+    padding:0 16px;
+  }
+  details summary{
+    cursor:pointer;
+    padding:12px 0;
+    font-weight:bold;
+    color:var(--gold);
+    list-style:none;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--grass)}
+  details[open] summary::before{content:"▾ "}
+
+  .anchor-demo{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:4px;
+    width:240px;
+    aspect-ratio:1;
+    background:var(--code-bg);
+    border:2px solid var(--border);
+    border-radius:6px;
+    padding:4px;
+    margin:14px 0;
+  }
+  .anchor-demo div{
+    display:flex;align-items:center;justify-content:center;
+    background:var(--panel2);border-radius:3px;font-size:10px;color:var(--muted);
+    text-align:center;padding:2px;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    border-top:3px solid var(--line);
+    padding-top:24px;
+    margin-top:60px;
+  }
+  .toplink{
+    position:fixed;bottom:20px;right:20px;
+    background:var(--grass);color:#11240a;
+    width:46px;height:46px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;text-decoration:none;border:3px solid var(--border);
+    box-shadow:0 4px 0 var(--border);
+  }
+  .menu-toggle{display:none}
+  @media(max-width:900px){
+    nav.side{position:fixed;left:-260px;z-index:50;transition:left .25s}
+    nav.side.open{left:0}
+    .menu-toggle{
+      display:flex;position:fixed;top:12px;left:12px;z-index:60;
+      background:var(--grass);color:#11240a;border:3px solid var(--border);
+      width:44px;height:44px;border-radius:8px;align-items:center;justify-content:center;
+      font-size:20px;cursor:pointer;
+    }
+    main{padding-top:60px}
+  }
+  ul.clean{list-style:none;padding-left:0}
+  ul.clean li{padding:6px 0;border-bottom:1px solid var(--line)}
+  ul.clean li:before{content:"🟩 ";}
+  kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3px;border-radius:4px;padding:1px 7px;font-size:12px}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('nav.side').classList.toggle('open')">☰</button>
+
+<div class="layout">
+  <nav class="side">
+    <div class="brand">
+      <h1 class="pixel">⛏️ JSON UI</h1>
+      <span>Guía para Minecraft Bedrock</span>
+    </div>
+    <div class="sec-label">Empezar</div>
+    <a href="#intro">1 · ¿Qué es JSON UI?</a>
+    <a href="#requisitos">2 · Lo que necesitas</a>
+    <a href="#estructura">3 · Estructura de archivos</a>
+    <div class="sec-label">Fundamentos</div>
+    <a href="#elemento">4 · Anatomía de un elemento</a>
+    <a href="#namespaces">5 · Namespaces y @</a>
+    <a href="#tipos">6 · Tipos de elementos</a>
+    <a href="#propiedades">7 · Propiedades comunes</a>
+    <a href="#anclas">8 · Anclas y posición</a>
+    <a href="#texturas">9 · Texturas e imágenes</a>
+    <div class="sec-label">Avanzado</div>
+    <a href="#variables">10 · Variables ($)</a>
+    <a href="#bindings">11 · Bindings (#)</a>
+    <a href="#operadores">12 · Operadores</a>
+    <a href="#modificaciones">13 · Modificar la UI vanilla</a>
+    <div class="sec-label">Práctica</div>
+    <a href="#hud">14 · El HUD por dentro</a>
+    <a href="#ejemplo">15 · Ejemplo completo</a>
+    <div class="sec-label">Tutoriales de menús</div>
+    <a href="#tut-selector">16 · Menú selector (Hive)</a>
+    <a href="#tut-columnas">17 · Menú 2 columnas (Skywars)</a>
+    <a href="#tut-popup">18 · Popup / Modal</a>
+    <div class="sec-label">Cierre</div>
+    <a href="#errores">19 · Errores comunes</a>
+    <a href="#recursos">20 · Recursos</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1 class="pixel">Aprende JSON UI</h1>
+      <p>Todo sobre la interfaz de <b>Minecraft Bedrock</b> explicado fácil y sencillo: desde tu primer panel hasta personalizar el HUD del juego. 🎮</p>
+      <div class="badges">
+        <span class="badge">Sin experiencia previa</span>
+        <span class="badge">Ejemplos reales</span>
+        <span class="badge">En español</span>
+      </div>
+    </header>
+
+    <!-- 1 -->
+    <section id="intro">
+      <h2><span class="num">1</span>¿Qué es JSON UI?</h2>
+      <p><b>JSON UI</b> es el sistema con el que Minecraft Bedrock dibuja <b>todo lo que ves en pantalla</b>: menús, botones, inventario, la barra de vida, el hotbar, el chat... En lugar de programar con código tradicional, todo se describe con archivos <code>.json</code> (texto estructurado), por eso se llama "data-driven" (dirigido por datos).</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>✅ Con JSON UI puedes</h4>
+          <ul class="clean">
+            <li>Mover, ocultar o reescalar elementos del HUD</li>
+            <li>Crear menús y pantallas personalizadas</li>
+            <li>Cambiar texturas de botones y barras</li>
+            <li>Mostrar datos del juego (vida, hambre, XP...)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>📦 Se usa dentro de un</h4>
+          <p><b>Resource Pack</b> (paquete de recursos). Tú no editas el juego directamente: creas archivos que <b>se superponen</b> a los originales del juego.</p>
+        </div>
+      </div>
+
+      <div class="warn">
+        <b>⚠️ Importante:</b> Mojang está reemplazando JSON UI poco a poco por un sistema nuevo llamado <b>Ore UI</b> (basado en HTML/React). Aun así, JSON UI sigue funcionando en la mayoría de pantallas y es lo que se usa hoy para personalizar el HUD.
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section id="requisitos">
+      <h2><span class="num">2</span>Lo que necesitas</h2>
+      <ul class="clean">
+        <li><b>Minecraft Bedrock</b> (Windows, móvil o consola).</li>
+        <li>Un <b>editor de texto</b> bueno: recomiendo <a href="https://code.visualstudio.com/" target="_blank">VS Code</a> (gratis), que colorea el JSON y avisa de errores.</li>
+        <li>Los archivos UI <b>originales de vanilla</b> para usarlos como plantilla. Se descargan del repositorio oficial: <a href="https://github.com/Mojang/bedrock-samples" target="_blank">Mojang/bedrock-samples</a> → carpeta <code>resource_pack/ui</code>.</li>
+        <li>Mucha paciencia con las llaves <code>{ }</code> y las comas. 😄</li>
+      </ul>
+      <div class="tip"><b>💡 Truco:</b> El JSON es muy estricto. Una coma de más, una llave sin cerrar o una comilla mal puesta y <b>nada funciona</b>. VS Code te subraya el error en rojo: hazle caso siempre.</div>
+    </section>
+
+    <!-- 3 -->
+    <section id="estructura">
+      <h2><span class="num">3</span>Estructura de archivos</h2>
+      <p>Dentro de tu resource pack, la interfaz vive en la carpeta <code>/ui/</code>. Hay tres tipos de archivos:</p>
+
+      <table>
+        <tr><th>Tipo</th><th>Ejemplos</th><th>Para qué sirve</th></tr>
+        <tr><td><b>Sistema</b></td><td><code>_ui_defs.json</code><br><code>_global_variables.json</code></td><td>Registran tus archivos y definen variables globales (colores, tamaños) para todo el pack.</td></tr>
+        <tr><td><b>Pantallas (screens)</b></td><td><code>hud_screen.json</code><br><code>inventory_screen.json</code></td><td>Cada pantalla que se dibuja en el juego. El HUD es una de ellas.</td></tr>
+        <tr><td><b>Plantillas (templates)</b></td><td><code>ui_common.json</code></td><td>Elementos reutilizables que otros archivos importan.</td></tr>
+      </table>
+
+      <h3>Una estructura típica de pack</h3>
+<pre><code><span class="c">// 📁 MiPackUI/</span>
+<span class="p">├─</span> manifest.json        <span class="c">// identifica el pack ante el juego</span>
+<span class="p">├─</span> pack_icon.png
+<span class="p">└─</span> ui/
+   <span class="p">├─</span> _ui_defs.json     <span class="c">// lista tus archivos UI nuevos</span>
+   <span class="p">├─</span> _global_variables.json
+   <span class="p">└─</span> hud_screen.json   <span class="c">// aquí tocamos el HUD</span></code></pre>
+
+      <h3>El archivo <code>_ui_defs.json</code></h3>
+      <p>Le dice al juego "oye, tengo estos archivos UI propios". Si creas un archivo nuevo (no una copia de uno vanilla), debes registrarlo aquí:</p>
+<pre><code><span class="p">{</span>
+  <span class="k">"ui_defs"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s">"ui/mi_pantalla.json"</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+      <div class="note"><b>📝 Nota:</b> Si solo vas a <b>modificar</b> un archivo vanilla (como <code>hud_screen.json</code>), basta con copiarlo con el mismo nombre en tu carpeta <code>ui/</code>. No hace falta tocar <code>_ui_defs.json</code> para esos.</div>
+    </section>
+
+    <!-- 4 -->
+    <section id="elemento">
+      <h2><span class="num">4</span>Anatomía de un elemento</h2>
+      <p>Todo en JSON UI es un <b>elemento</b> (también llamado "control"). Un elemento es un objeto JSON con un <b>nombre</b>, un <b>tipo</b> y una lista de <b>propiedades</b>. Mira este ejemplo mínimo: una imagen.</p>
+
+<pre><code><span class="k">"mi_imagen"</span><span class="p">:</span> <span class="p">{</span>          <span class="c">// 👈 el nombre que tú eliges</span>
+  <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span>      <span class="c">// 👈 qué clase de elemento es</span>
+  <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/icon"</span><span class="p">,</span>
+  <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">32</span><span class="p">,</span> <span class="n">32</span> <span class="p">]</span>  <span class="c">// 👈 ancho y alto en píxeles</span>
+<span class="p">}</span></code></pre>
+
+      <div class="card">
+        <h4>Las 3 partes de cualquier elemento</h4>
+        <ul class="clean">
+          <li><b>Nombre</b> → cómo lo llamas tú (<code>"mi_imagen"</code>). Sirve para referenciarlo.</li>
+          <li><b>type</b> → <b>siempre obligatorio.</b> Define el comportamiento (imagen, texto, botón...).</li>
+          <li><b>Propiedades</b> → todo lo demás: tamaño, posición, color, hijos, etc.</li>
+        </ul>
+      </div>
+
+      <h3>Elementos dentro de elementos: <code>controls</code></h3>
+      <p>Un elemento puede contener <b>hijos</b> usando la propiedad <code>controls</code> (una lista). Así se construye la jerarquía, igual que cajas dentro de cajas:</p>
+<pre><code><span class="k">"mi_caja"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"type"</span><span class="p">:</span> <span class="s">"panel"</span><span class="p">,</span>
+  <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="k">"titulo"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span> <span class="k">"text"</span><span class="p">:</span> <span class="s">"Hola"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+    <span class="p">{</span> <span class="k">"icono"</span><span class="p">:</span>  <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/heart"</span> <span class="p">}</span> <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+      <div class="tip"><b>💡 Piénsalo como HTML:</b> un <code>panel</code> es como un <code>&lt;div&gt;</code>, un <code>label</code> como un texto y <code>controls</code> es la lista de elementos hijos que van dentro.</div>
+    </section>
+
+    <!-- 5 -->
+    <section id="namespaces">
+      <h2><span class="num">5</span>Namespaces y el símbolo <code>@</code></h2>
+      <p>Cada archivo UI empieza con un <b>namespace</b> (un nombre único para ese archivo). Sirve para poder <b>reutilizar</b> elementos entre archivos sin que se confundan los nombres.</p>
+
+<pre><code><span class="p">{</span>
+  <span class="k">"namespace"</span><span class="p">:</span> <span class="s">"mi_hud"</span><span class="p">,</span>   <span class="c">// 👈 nombre único del archivo</span>
+
+  <span class="k">"boton_base"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"button"</span><span class="p">,</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">100</span><span class="p">,</span> <span class="n">30</span> <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span></code></pre>
+
+      <h3>Reutilizar con <code>@</code> (herencia)</h3>
+      <p>El símbolo <code>@</code> significa "<b>cópiame de aquí y luego cambio lo que quiera</b>". La sintaxis es <code class="at">nombre_nuevo@namespace.elemento</code>:</p>
+<pre><code><span class="k">"boton_verde@mi_hud.boton_base"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="c">// hereda type y size de boton_base...</span>
+  <span class="k">"color"</span><span class="p">:</span> <span class="p">[</span> <span class="n">0</span><span class="p">,</span> <span class="n">1</span><span class="p">,</span> <span class="n">0</span> <span class="p">]</span>   <span class="c">// ...y solo añade el color</span>
+<span class="p">}</span></code></pre>
+      <p>Si el elemento está en <b>otro archivo</b>, primero debes registrar ese namespace. Por ejemplo, muchos botones del juego se heredan de <code class="at">@common_buttons.light_text_button</code>.</p>
+
+      <div class="note"><b>📝 Nota:</b> Esto es lo más potente de JSON UI: en vez de repetir 50 botones idénticos, defines uno y heredas de él. Si cambias el original, cambian todos.</div>
+    </section>
+
+    <!-- 6 -->
+    <section id="tipos">
+      <h2><span class="num">6</span>Tipos de elementos</h2>
+      <p>El valor de <code>type</code> decide qué hace el elemento. Estos son los principales:</p>
+
+      <h3>📦 Contenedores (agrupan otros elementos)</h3>
+      <table>
+        <tr><th>type</th><th>Qué hace</th></tr>
+        <tr><td><code>panel</code></td><td>Caja básica. Sus hijos se <b>superponen</b> (pueden quedar uno encima de otro). Como un <code>&lt;div&gt;</code>.</td></tr>
+        <tr><td><code>stack_panel</code></td><td>Apila a sus hijos <b>en fila</b> (horizontal o vertical) sin que se solapen. Ideal para listas y menús.</td></tr>
+        <tr><td><code>collection_panel</code></td><td>Igual que panel pero ligado a una "colección" de datos del juego.</td></tr>
+        <tr><td><code>grid</code></td><td>Coloca elementos en una <b>cuadrícula</b> de filas y columnas. Se usa para el hotbar, el inventario, el chat...</td></tr>
+        <tr><td><code>input_panel</code></td><td>Panel que captura entrada del usuario (clics, botones).</td></tr>
+        <tr><td><code>scroll_view</code></td><td>Área con <b>barra de desplazamiento</b> para contenido largo.</td></tr>
+      </table>
+
+      <h3>🖼️ Visuales (muestran algo)</h3>
+      <table>
+        <tr><th>type</th><th>Qué hace</th></tr>
+        <tr><td><code>label</code></td><td>Muestra <b>texto</b>. Propiedad clave: <code>text</code>.</td></tr>
+        <tr><td><code>image</code></td><td>Muestra una <b>textura/imagen</b>. Propiedad clave: <code>texture</code>.</td></tr>
+      </table>
+
+      <h3>🖱️ Interactivos (el jugador actúa)</h3>
+      <table>
+        <tr><th>type</th><th>Qué hace</th></tr>
+        <tr><td><code>button</code></td><td>Botón con estados: <i>default, hover, pressed, locked</i>.</td></tr>
+        <tr><td><code>toggle</code></td><td>Interruptor de dos estados (activado / desactivado).</td></tr>
+        <tr><td><code>slider</code></td><td>Barra deslizante para elegir un valor en un rango.</td></tr>
+        <tr><td><code>dropdown</code></td><td>Menú desplegable.</td></tr>
+        <tr><td><code>edit_box</code></td><td>Campo de texto donde el jugador escribe.</td></tr>
+      </table>
+
+      <h3>⚙️ Especiales</h3>
+      <table>
+        <tr><td><code>screen</code></td><td>Una pantalla completa (el HUD es de este tipo).</td></tr>
+        <tr><td><code>custom</code></td><td>Elemento dibujado por el <b>código interno</b> del juego (corazones, hotbar...). No se puede crear, solo usar.</td></tr>
+        <tr><td><code>factory</code></td><td>Genera elementos dinámicamente a partir de una plantilla.</td></tr>
+      </table>
+    </section>
+
+    <!-- 7 -->
+    <section id="propiedades">
+      <h2><span class="num">7</span>Propiedades comunes</h2>
+      <p>Estas propiedades funcionan en casi todos los elementos. Son las que usarás el 90% del tiempo:</p>
+
+      <table>
+        <tr><th>Propiedad</th><th>Tipo</th><th>Qué hace</th></tr>
+        <tr><td><code>size</code></td><td><code>[ancho, alto]</code></td><td>Tamaño. Puede ir en píxeles (<code>[100, 30]</code>), porcentaje (<code>["50%", "100%"]</code>) o <code>"default"</code>.</td></tr>
+        <tr><td><code>offset</code></td><td><code>[x, y]</code></td><td>Desplazamiento respecto a su ancla. <code>x</code> positivo = derecha, <code>y</code> positivo = abajo.</td></tr>
+        <tr><td><code>anchor_from</code> / <code>anchor_to</code></td><td>texto</td><td>Punto de anclaje (ver sección 8).</td></tr>
+        <tr><td><code>visible</code></td><td><code>true/false</code></td><td>Si el elemento se ve o no.</td></tr>
+        <tr><td><code>enabled</code></td><td><code>true/false</code></td><td>Si responde a interacción (botones).</td></tr>
+        <tr><td><code>alpha</code></td><td><code>0.0 – 1.0</code></td><td>Transparencia. 0 = invisible, 1 = opaco.</td></tr>
+        <tr><td><code>layer</code></td><td>número</td><td>Capa (z-index). Mayor = más adelante / encima.</td></tr>
+        <tr><td><code>color</code></td><td><code>[r, g, b]</code></td><td>Color en valores de <b>0.0 a 1.0</b> (no 0–255). Blanco = <code>[1,1,1]</code>.</td></tr>
+        <tr><td><code>controls</code></td><td>lista</td><td>Los elementos hijos.</td></tr>
+        <tr><td><code>clips_children</code></td><td><code>true/false</code></td><td>Recorta lo que se salga de los bordes.</td></tr>
+      </table>
+
+      <div class="warn"><b>⚠️ Ojo con el color:</b> en JSON UI el color va de <code>0.0</code> a <code>1.0</code>, NO de 0 a 255. Rojo puro es <code>[1, 0, 0]</code>. Para convertir desde 0–255, divide cada número entre 255.</div>
+
+      <h3>Tamaños relativos</h3>
+<pre><code><span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"50%"</span><span class="p">,</span> <span class="s">"100%"</span> <span class="p">]</span>      <span class="c">// mitad del ancho del padre, alto completo</span>
+<span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"100%c"</span><span class="p">,</span> <span class="s">"100%c"</span> <span class="p">]</span>    <span class="c">// 'c' = se ajusta al contenido (children)</span>
+<span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"fill"</span><span class="p">,</span> <span class="n">20</span> <span class="p">]</span>           <span class="c">// 'fill' rellena el espacio disponible</span></code></pre>
+    </section>
+
+    <!-- 8 -->
+    <section id="anclas">
+      <h2><span class="num">8</span>Anclas y posición</h2>
+      <p>Para colocar un elemento se usan <b>dos anclas</b>. Imagina que pegas el elemento al padre con un alfiler:</p>
+      <ul class="clean">
+        <li><b><code>anchor_to</code></b> → punto del <b>padre</b> donde clavas el alfiler.</li>
+        <li><b><code>anchor_from</code></b> → punto del <b>propio elemento</b> que tocará ese alfiler.</li>
+        <li><b><code>offset</code></b> → cuánto lo mueves después.</li>
+      </ul>
+
+      <p>Hay 9 puntos posibles. Pásale el ratón a la cuadrícula:</p>
+      <div class="anchor-demo">
+        <div>top_left</div><div>top_middle</div><div>top_right</div>
+        <div>left_middle</div><div>center</div><div>right_middle</div>
+        <div>bottom_left</div><div>bottom_middle</div><div>bottom_right</div>
+      </div>
+
+      <h4>Ejemplo: pegar algo a la esquina inferior derecha</h4>
+<pre><code><span class="k">"mi_aviso"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span>
+  <span class="k">"text"</span><span class="p">:</span> <span class="s">"¡Hola!"</span><span class="p">,</span>
+  <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"bottom_right"</span><span class="p">,</span>  <span class="c">// mi esquina inf. derecha...</span>
+  <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"bottom_right"</span><span class="p">,</span>    <span class="c">// ...va a la esquina inf. derecha del padre</span>
+  <span class="k">"offset"</span><span class="p">:</span> <span class="p">[</span> <span class="n">-10</span><span class="p">,</span> <span class="n">-10</span> <span class="p">]</span>       <span class="c">// 10px hacia la izquierda y arriba (margen)</span>
+<span class="p">}</span></code></pre>
+      <div class="tip"><b>💡 Regla mental:</b> "El <code>anchor_from</code> de mi elemento se pega al <code>anchor_to</code> del padre". Si los dos son <code>center</code>, el elemento queda centrado.</div>
+    </section>
+
+    <!-- 9 -->
+    <section id="texturas">
+      <h2><span class="num">9</span>Texturas e imágenes</h2>
+      <p>Para mostrar una imagen usas <code>type: "image"</code> y la propiedad <code>texture</code>. La ruta es relativa a la raíz del pack y <b>sin extensión</b> (<code>.png</code>):</p>
+<pre><code><span class="k">"mi_icono"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span>
+  <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/heart"</span><span class="p">,</span>   <span class="c">// sin .png</span>
+  <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">18</span><span class="p">,</span> <span class="n">18</span> <span class="p">]</span>
+<span class="p">}</span></code></pre>
+
+      <h3>Recortar una parte de la imagen: <code>uv</code></h3>
+      <p>Si tu textura es un "atlas" (varias imágenes juntas), recortas con <code>uv</code> (esquina superior izquierda del recorte) y <code>uv_size</code> (tamaño del recorte), en píxeles:</p>
+<pre><code><span class="k">"uv"</span><span class="p">:</span> <span class="p">[</span> <span class="n">0</span><span class="p">,</span> <span class="n">0</span> <span class="p">]</span><span class="p">,</span>        <span class="c">// empieza en la esquina (0,0)</span>
+<span class="k">"uv_size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">16</span><span class="p">,</span> <span class="n">16</span> <span class="p">]</span>  <span class="c">// recorta un cuadro de 16x16</span></code></pre>
+
+      <h3>Estirar sin deformar: <code>nineslice</code></h3>
+      <p>Para botones y cajas que cambian de tamaño sin que las esquinas se deformen, se usa el "9-slice": divide la imagen en 9 zonas y solo estira el centro y los lados.</p>
+<pre><code><span class="k">"nineslice_size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">4</span><span class="p">,</span> <span class="n">4</span><span class="p">,</span> <span class="n">4</span><span class="p">,</span> <span class="n">4</span> <span class="p">]</span>  <span class="c">// izq, arriba, der, abajo (px fijos)</span></code></pre>
+
+      <div class="note"><b>📝 Nota:</b> Otras propiedades útiles de imagen: <code>tiled</code> (repite la textura en mosaico), <code>clip_ratio</code> (mostrar solo un % de la imagen, útil para barras que se llenan) y <code>keep_ratio</code> (mantener proporción).</div>
+    </section>
+
+    <!-- 10 -->
+    <section id="variables">
+      <h2><span class="num">10</span>Variables ($)</h2>
+      <p>Las <b>variables</b> empiezan con <code class="at">$</code> y guardan valores reutilizables: números, textos, listas, colores. Evitan repetir y facilitan los cambios.</p>
+
+      <h3>Variables locales (dentro del elemento)</h3>
+<pre><code><span class="k">"mi_texto"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span>
+  <span class="k">"variables"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="at">"$color_tema"</span><span class="p">:</span> <span class="p">[</span> <span class="n">1</span><span class="p">,</span> <span class="n">0.8</span><span class="p">,</span> <span class="n">0.2</span> <span class="p">]</span>
+  <span class="p">}</span><span class="p">,</span>
+  <span class="k">"color"</span><span class="p">:</span> <span class="at">"$color_tema"</span>   <span class="c">// usa la variable</span>
+<span class="p">}</span></code></pre>
+
+      <h3>Pasar variables al heredar</h3>
+      <p>Cuando heredas con <code>@</code>, puedes pasarle valores a las variables del elemento original. Así un mismo botón sirve para muchos textos:</p>
+<pre><code><span class="k">"boton_jugar@mi_hud.boton_base"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="at">"$etiqueta"</span><span class="p">:</span> <span class="s">"JUGAR"</span>
+<span class="p">}</span><span class="p">,</span>
+<span class="k">"boton_salir@mi_hud.boton_base"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="at">"$etiqueta"</span><span class="p">:</span> <span class="s">"SALIR"</span>
+<span class="p">}</span></code></pre>
+
+      <h3>Variables globales</h3>
+      <p>En <code>_global_variables.json</code> defines valores para <b>todo el pack</b> (por ejemplo, el color de tu tema):</p>
+<pre><code><span class="p">{</span>
+  <span class="at">"$mi_color_principal"</span><span class="p">:</span> <span class="p">[</span> <span class="n">0.2</span><span class="p">,</span> <span class="n">0.7</span><span class="p">,</span> <span class="n">1.0</span> <span class="p">]</span>
+<span class="p">}</span></code></pre>
+    </section>
+
+    <!-- 11 -->
+    <section id="bindings">
+      <h2><span class="num">11</span>Bindings (#) — datos del juego</h2>
+      <p>Aquí está la magia. Los <b>bindings</b> conectan tu UI con <b>datos en vivo</b> del juego (vida, hambre, nombre del jugador, si algo está visible...). Los valores del juego empiezan con <code class="at">#</code>.</p>
+
+<pre><code><span class="k">"contador_vida"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span>
+  <span class="k">"text"</span><span class="p">:</span> <span class="at">"#text"</span><span class="p">,</span>          <span class="c">// el texto vendrá de un binding</span>
+  <span class="k">"bindings"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="k">"binding_name"</span><span class="p">:</span> <span class="s">"#player_health"</span><span class="p">,</span>  <span class="c">// dato del juego</span>
+      <span class="k">"binding_name_override"</span><span class="p">:</span> <span class="s">"#text"</span>   <span class="c">// lo metes en #text</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+
+      <h3>Partes de un binding</h3>
+      <table>
+        <tr><th>Campo</th><th>Para qué</th></tr>
+        <tr><td><code>binding_name</code></td><td>El dato del juego que quieres leer.</td></tr>
+        <tr><td><code>binding_name_override</code></td><td>El nombre con el que lo usarás en tu elemento.</td></tr>
+        <tr><td><code>binding_type</code></td><td>De dónde viene: <code>global</code>, <code>view</code>, <code>collection</code>...</td></tr>
+        <tr><td><code>binding_condition</code></td><td>Cuándo aplicarlo: <code>always</code>, <code>visible</code>, <code>once</code>...</td></tr>
+        <tr><td><code>source_control_name</code></td><td>Leer una propiedad de <b>otro elemento</b> (en vez del juego).</td></tr>
+      </table>
+
+      <h3>Uso típico: ocultar algo según el juego</h3>
+      <p>Un binding muy común es controlar <code>visible</code> según una condición del juego:</p>
+<pre><code><span class="k">"bindings"</span><span class="p">:</span> <span class="p">[</span>
+  <span class="p">{</span> <span class="k">"binding_name"</span><span class="p">:</span> <span class="s">"#hud_visible"</span> <span class="p">}</span><span class="p">,</span>
+  <span class="p">{</span>
+    <span class="k">"binding_type"</span><span class="p">:</span> <span class="s">"view"</span><span class="p">,</span>
+    <span class="k">"source_property_name"</span><span class="p">:</span> <span class="s">"#hud_visible"</span><span class="p">,</span>
+    <span class="k">"target_property_name"</span><span class="p">:</span> <span class="s">"#visible"</span>
+  <span class="p">}</span>
+<span class="p">]</span></code></pre>
+      <div class="warn"><b>⚠️ Cuidado:</b> los nombres de los bindings (<code>#player_health</code>, etc.) están <b>fijados por el juego</b>; no te los inventas. Se descubren mirando los archivos vanilla. No todos los datos tienen binding disponible.</div>
+    </section>
+
+    <!-- 12 -->
+    <section id="operadores">
+      <h2><span class="num">12</span>Operadores</h2>
+      <p>Puedes hacer cálculos y condiciones con variables y bindings, dentro de un texto entre comillas:</p>
+      <table>
+        <tr><th>Tipo</th><th>Operadores</th></tr>
+        <tr><td>Matemáticos</td><td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td></tr>
+        <tr><td>Comparación</td><td><code>=</code> <code>&lt;&gt;</code> (distinto) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td></tr>
+        <tr><td>Lógicos</td><td><code>and</code> (o <code>&&</code>), <code>or</code> (o <code>||</code>), <code>not</code> (o <code>!</code>)</td></tr>
+      </table>
+<pre><code><span class="c">// mostrar solo si la vida es menor que 6</span>
+<span class="k">"source_property_name"</span><span class="p">:</span> <span class="s">"(#player_health &lt; 6)"</span><span class="p">,</span>
+<span class="k">"target_property_name"</span><span class="p">:</span> <span class="s">"#visible"</span></code></pre>
+      <div class="tip"><b>💡 Truco:</b> envuelve siempre la expresión entre paréntesis <code>( ... )</code>. El juego espera ese formato para evaluarla.</div>
+    </section>
+
+    <!-- 13 -->
+    <section id="modificaciones">
+      <h2><span class="num">13</span>Modificar la UI vanilla</h2>
+      <p>Normalmente no creas pantallas desde cero: <b>modificas</b> las del juego. Hay dos formas:</p>
+
+      <h3>Forma 1 — Sobrescribir el archivo entero</h3>
+      <p>Copias, por ejemplo, <code>hud_screen.json</code> de vanilla a tu pack y editas lo que quieras. <b>Riesgo:</b> si Mojang actualiza ese archivo, tu copia queda vieja y puede romper cosas.</p>
+
+      <h3>Forma 2 — <code>modifications</code> (recomendada) ⭐</h3>
+      <p>En vez de copiar todo, escribes solo los cambios usando la propiedad <code>modifications</code>. Es más limpio y aguanta mejor las actualizaciones:</p>
+<pre><code><span class="k">"hud_screen"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"modifications"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="k">"array_name"</span><span class="p">:</span> <span class="s">"controls"</span><span class="p">,</span>
+      <span class="k">"operation"</span><span class="p">:</span> <span class="s">"insert_front"</span><span class="p">,</span>   <span class="c">// añadir al principio</span>
+      <span class="k">"value"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="k">"mi_marca@mi_hud.marca"</span><span class="p">:</span> <span class="p">{}</span> <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+
+      <table>
+        <tr><th>operation</th><th>Qué hace</th></tr>
+        <tr><td><code>insert_front</code> / <code>insert_back</code></td><td>Añade un elemento al inicio / final de una lista.</td></tr>
+        <tr><td><code>modify</code></td><td>Cambia propiedades de un elemento existente.</td></tr>
+        <tr><td><code>remove</code></td><td>Elimina un elemento.</td></tr>
+        <tr><td><code>replace</code></td><td>Sustituye un elemento por otro.</td></tr>
+      </table>
+    </section>
+
+    <!-- 14 -->
+    <section id="hud">
+      <h2><span class="num">14</span>El HUD por dentro</h2>
+      <p>El <b>HUD</b> (Heads-Up Display) es todo lo que ves mientras juegas sin abrir menús. Vive en <code>hud_screen.json</code> con namespace <code>hud</code>. Pasa el ratón por las etiquetas para ver el nombre del elemento:</p>
+
+      <div class="hud">
+        <div class="tag" style="top:6%;left:4%">💬 Chat <small>chat_text_grid</small></div>
+        <div class="tag" style="top:6%;left:50%;transform:translateX(-50%)">🐉 Boss bar <small>boss_bars</small></div>
+        <div class="tag" style="top:6%;right:4%">📋 Scoreboard <small>scoreboard...</small></div>
+        <div class="tag crosshair" title="cursor / crosshair"></div>
+        <div class="tag" style="bottom:24%;left:23%">❤️ Vida <small>heart_renderer</small></div>
+        <div class="tag" style="bottom:24%;right:23%">🍗 Hambre <small>hunger_renderer</small></div>
+        <div class="tag" style="bottom:18%;left:50%;transform:translateX(-50%)">⭐ Barra XP <small>experience_bar</small></div>
+        <div class="hotbar-demo tag" style="padding:4px">
+          <div class="slot sel"></div><div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div><div class="slot"></div>
+        </div>
+      </div>
+
+      <h3>Elementos clave del HUD</h3>
+      <table>
+        <tr><th>Elemento</th><th>Qué es</th></tr>
+        <tr><td><code>root_panel</code></td><td>El panel raíz que contiene todo el HUD.</td></tr>
+        <tr><td><code>hotbar_renderer</code></td><td>La barra de objetos de abajo (custom renderer).</td></tr>
+        <tr><td><code>heart_renderer</code></td><td>Los corazones de vida.</td></tr>
+        <tr><td><code>hunger_renderer</code></td><td>Los muslos de hambre.</td></tr>
+        <tr><td><code>experience_bar</code> / <code>exp_text</code></td><td>Barra y nivel de experiencia.</td></tr>
+        <tr><td><code>chat_text_grid</code></td><td>Cuadrícula con los mensajes del chat.</td></tr>
+        <tr><td><code>boss_bars</code></td><td>Barras de jefes (Ender Dragon, Wither).</td></tr>
+        <tr><td><code>scoreboard_*</code></td><td>El marcador lateral (nombres y puntuaciones).</td></tr>
+      </table>
+
+      <div class="note"><b>📝 Nota:</b> Muchos de estos son de <code>type: "custom"</code>: el juego los dibuja internamente. Puedes <b>moverlos, ocultarlos o reescalarlos</b>, pero no cambiar su lógica interna.</div>
+
+      <h3>Receta: mover los corazones más arriba</h3>
+<pre><code><span class="k">"hud_screen"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="k">"modifications"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="k">"array_name"</span><span class="p">:</span> <span class="s">"controls"</span><span class="p">,</span>
+      <span class="k">"operation"</span><span class="p">:</span> <span class="s">"modify"</span><span class="p">,</span>
+      <span class="k">"subcontrol"</span><span class="p">:</span> <span class="s">"heart_renderer"</span><span class="p">,</span>
+      <span class="k">"value"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"offset"</span><span class="p">:</span> <span class="p">[</span> <span class="n">0</span><span class="p">,</span> <span class="n">-40</span> <span class="p">]</span>   <span class="c">// 40px más arriba</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+    </section>
+
+    <!-- 15 -->
+    <section id="ejemplo">
+      <h2><span class="num">15</span>Ejemplo completo: una marca de agua en el HUD</h2>
+      <p>Vamos a añadir un texto fijo en la esquina superior izquierda del HUD que diga el nombre de tu servidor. Junta casi todo lo aprendido.</p>
+
+      <h4>Paso 1 — Crea <code>ui/hud_screen.json</code></h4>
+<pre><code><span class="p">{</span>
+  <span class="k">"namespace"</span><span class="p">:</span> <span class="s">"hud"</span><span class="p">,</span>
+
+  <span class="c">// 1) Definimos nuestro elemento de marca</span>
+  <span class="k">"marca_servidor"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span>
+    <span class="k">"text"</span><span class="p">:</span> <span class="s">"§a¡Mi Servidor!"</span><span class="p">,</span>     <span class="c">// §a = color verde de MC</span>
+    <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"top_left"</span><span class="p">,</span>
+    <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"top_left"</span><span class="p">,</span>
+    <span class="k">"offset"</span><span class="p">:</span> <span class="p">[</span> <span class="n">5</span><span class="p">,</span> <span class="n">5</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"layer"</span><span class="p">:</span> <span class="n">100</span>                    <span class="c">// por encima de todo</span>
+  <span class="p">}</span><span class="p">,</span>
+
+  <span class="c">// 2) Lo inyectamos en el HUD con modifications</span>
+  <span class="k">"hud_screen"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"modifications"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span>
+        <span class="k">"array_name"</span><span class="p">:</span> <span class="s">"controls"</span><span class="p">,</span>
+        <span class="k">"operation"</span><span class="p">:</span> <span class="s">"insert_front"</span><span class="p">,</span>
+        <span class="k">"value"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="k">"marca_servidor@hud.marca_servidor"</span><span class="p">:</span> <span class="p">{}</span> <span class="p">}</span>
+        <span class="p">]</span>
+      <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span></code></pre>
+
+      <h4>Paso 2 — Activa el resource pack</h4>
+      <p>Ponlo en <code>development_resource_packs</code> y actívalo en el mundo. ¡Listo! Verás tu texto en pantalla.</p>
+
+      <div class="tip"><b>💡 Para depurar:</b> activa <kbd>Configuración → Creador → "Mostrar errores de UI"</kbd> en Bedrock. Te dirá en pantalla qué archivo o propiedad falla.</div>
+
+      <details>
+        <summary>Reto extra: que la marca solo aparezca si el HUD está visible</summary>
+        <p>Añade un binding a <code>marca_servidor</code> que copie <code>#hud_visible</code> a <code>#visible</code>, igual que en la sección 11. Así desaparece cuando el jugador oculta el HUD con <kbd>F1</kbd>.</p>
+      </details>
+    </section>
+
+    <!-- 16 -->
+    <section id="tut-selector">
+      <h2><span class="num">16</span>Tutorial: Menú selector (estilo Hive)</h2>
+      <p>Este es el clásico menú de servidor: un título, un texto de bienvenida y una <b>cuadrícula de botones</b> con icono, nombre del modo y número de jugadores. Vamos a recrearlo paso a paso.</p>
+
+      <div class="mc-scene">
+        <div class="mc-window">
+          <div class="mc-titlebar"><h5>HIVE GAMES</h5><span class="mc-x">✕</span></div>
+          <div class="mc-desc">¿A dónde quieres ir? Elige en nuestra selección de juegos o un viaje rápido a algún lugar.</div>
+          <div class="mc-body">
+            <div class="mc-grid3">
+              <div class="mc-tile sel"><span class="ico">🛏️</span><b>BEDWARS</b><small>4876 jugadores</small></div>
+              <div class="mc-tile"><span class="ico">📦</span><b>SKYWARS</b><small>894 jugadores</small></div>
+              <div class="mc-tile"><span class="ico">🔪</span><b>MURDER</b><small>839 jugadores</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">Maqueta del resultado (recreación de tu imagen de referencia)</p>
+
+      <h3>1 · La cuadrícula de botones (<code>stack_panel</code> horizontal)</h3>
+      <p>Para poner los modos en fila usamos un <code>stack_panel</code> con <code>orientation: "horizontal"</code>. Cada modo es un botón con icono + texto dentro.</p>
+<pre><code><span class="p">{</span>
+  <span class="k">"namespace"</span><span class="p">:</span> <span class="s">"hive_menu"</span><span class="p">,</span>
+
+  <span class="c">// Un botón-modo reutilizable. Recibe variables al heredar.</span>
+  <span class="k">"boton_modo"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"button"</span><span class="p">,</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">110</span><span class="p">,</span> <span class="n">90</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"default_control"</span><span class="p">:</span> <span class="s">"estado_normal"</span><span class="p">,</span>
+    <span class="k">"hover_control"</span><span class="p">:</span> <span class="s">"estado_hover"</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span> <span class="k">"estado_normal"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/cell"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"estado_hover"</span><span class="p">:</span>  <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/cell_selected"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+
+      <span class="c">// contenido: icono arriba, nombre y jugadores debajo</span>
+      <span class="p">{</span> <span class="k">"contenido"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"type"</span><span class="p">:</span> <span class="s">"stack_panel"</span><span class="p">,</span>
+        <span class="k">"orientation"</span><span class="p">:</span> <span class="s">"vertical"</span><span class="p">,</span>
+        <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="k">"icono"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="at">"$icono"</span><span class="p">,</span> <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span><span class="n">40</span><span class="p">,</span><span class="n">40</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"nombre"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span> <span class="k">"text"</span><span class="p">:</span> <span class="at">"$nombre"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"jugadores"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span> <span class="k">"text"</span><span class="p">:</span> <span class="at">"$jugadores"</span><span class="p">,</span> <span class="k">"color"</span><span class="p">:</span> <span class="p">[</span><span class="n">0.6</span><span class="p">,</span><span class="n">0.6</span><span class="p">,</span><span class="n">0.6</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+        <span class="p">]</span>
+      <span class="p">}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span><span class="p">,</span>
+
+  <span class="c">// La fila con los 3 modos, heredando del botón base</span>
+  <span class="k">"fila_modos"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"stack_panel"</span><span class="p">,</span>
+    <span class="k">"orientation"</span><span class="p">:</span> <span class="s">"horizontal"</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span> <span class="k">"bedwars@hive_menu.boton_modo"</span><span class="p">:</span> <span class="p">{</span> <span class="at">"$icono"</span><span class="p">:</span> <span class="s">"textures/ui/bed"</span><span class="p">,</span>    <span class="at">"$nombre"</span><span class="p">:</span> <span class="s">"BEDWARS"</span><span class="p">,</span> <span class="at">"$jugadores"</span><span class="p">:</span> <span class="s">"4876 jugadores"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"skywars@hive_menu.boton_modo"</span><span class="p">:</span> <span class="p">{</span> <span class="at">"$icono"</span><span class="p">:</span> <span class="s">"textures/ui/chest"</span><span class="p">,</span>  <span class="at">"$nombre"</span><span class="p">:</span> <span class="s">"SKYWARS"</span><span class="p">,</span> <span class="at">"$jugadores"</span><span class="p">:</span> <span class="s">"894 jugadores"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"murder@hive_menu.boton_modo"</span><span class="p">:</span>  <span class="p">{</span> <span class="at">"$icono"</span><span class="p">:</span> <span class="s">"textures/ui/sword"</span><span class="p">,</span>  <span class="at">"$nombre"</span><span class="p">:</span> <span class="s">"MURDER"</span><span class="p">,</span>  <span class="at">"$jugadores"</span><span class="p">:</span> <span class="s">"839 jugadores"</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span></code></pre>
+
+      <div class="tip"><b>💡 Lo importante aquí:</b> definimos UN botón (<code>boton_modo</code>) y lo reutilizamos 3 veces pasándole variables (<code class="at">$icono</code>, <code class="at">$nombre</code>, <code class="at">$jugadores</code>). Eso es exactamente la sección 5 + sección 10 en acción.</div>
+      <div class="note"><b>📝 Estados del botón:</b> <code>default_control</code> es cómo se ve normal y <code>hover_control</code> cuando pasas el ratón (el borde amarillo/morado de las imágenes). El juego cambia entre ellos solo.</div>
+    </section>
+
+    <!-- 17 -->
+    <section id="tut-columnas">
+      <h2><span class="num">17</span>Tutorial: Menú de 2 columnas (estilo Skywars)</h2>
+      <p>Aquí tienes una <b>lista de botones a la izquierda</b> (los modos de juego) y un <b>panel de descripción a la derecha</b>. El truco es un <code>stack_panel</code> horizontal con dos hijos.</p>
+
+      <div class="mc-scene">
+        <div class="mc-window">
+          <div class="mc-titlebar"><h5>JUGAR SKYWARS</h5><span class="mc-x">✕</span></div>
+          <div class="mc-body">
+            <div class="mc-twocol">
+              <div class="mc-btn-list">
+                <div class="mc-btn sel">En solitario (sin equipos)<small>Haz clic para jugar</small></div>
+                <div class="mc-btn">Dúos (equipos de 2)<small>Haz clic para jugar</small></div>
+                <div class="mc-btn pink">Escuadrones (equipos de 4)<small>Haz clic para jugar</small></div>
+                <div class="mc-btn">MEGA LTM (equipos de 7)<small>Haz clic para jugar</small></div>
+              </div>
+              <div class="mc-side">¡Extrae minerales de la suerte para obtener botines y después pelea!<br><br>El equipo que sobreviva gana.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">Maqueta del resultado (recreación de tu imagen de referencia)</p>
+
+      <h3>La estructura de 2 columnas</h3>
+<pre><code><span class="p">{</span>
+  <span class="k">"namespace"</span><span class="p">:</span> <span class="s">"sw_menu"</span><span class="p">,</span>
+
+  <span class="k">"pantalla_skywars"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"stack_panel"</span><span class="p">,</span>
+    <span class="k">"orientation"</span><span class="p">:</span> <span class="s">"horizontal"</span><span class="p">,</span>     <span class="c">// 👈 dos columnas lado a lado</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"100%"</span><span class="p">,</span> <span class="s">"100%c"</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+
+      <span class="c">// COLUMNA IZQUIERDA: lista de modos (apilados en vertical)</span>
+      <span class="p">{</span> <span class="k">"lista_modos"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"type"</span><span class="p">:</span> <span class="s">"stack_panel"</span><span class="p">,</span>
+        <span class="k">"orientation"</span><span class="p">:</span> <span class="s">"vertical"</span><span class="p">,</span>
+        <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"60%"</span><span class="p">,</span> <span class="s">"100%c"</span> <span class="p">]</span><span class="p">,</span>
+        <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="k">"solo@sw_menu.boton_modo"</span><span class="p">:</span>      <span class="p">{</span> <span class="at">"$titulo"</span><span class="p">:</span> <span class="s">"En solitario (sin equipos)"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"duos@sw_menu.boton_modo"</span><span class="p">:</span>      <span class="p">{</span> <span class="at">"$titulo"</span><span class="p">:</span> <span class="s">"Dúos (equipos de 2)"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"squad@sw_menu.boton_modo"</span><span class="p">:</span>     <span class="p">{</span> <span class="at">"$titulo"</span><span class="p">:</span> <span class="s">"Escuadrones (equipos de 4)"</span> <span class="p">}</span> <span class="p">}</span>
+        <span class="p">]</span>
+      <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+
+      <span class="c">// COLUMNA DERECHA: panel de descripción</span>
+      <span class="p">{</span> <span class="k">"descripcion"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span>
+        <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"40%"</span><span class="p">,</span> <span class="s">"default"</span> <span class="p">]</span><span class="p">,</span>
+        <span class="k">"text"</span><span class="p">:</span> <span class="s">"§b¡Extrae minerales de la suerte para obtener botines y después pelea!"</span><span class="p">,</span>
+        <span class="k">"color"</span><span class="p">:</span> <span class="p">[</span> <span class="n">0.8</span><span class="p">,</span> <span class="n">0.9</span><span class="p">,</span> <span class="n">1</span> <span class="p">]</span>
+      <span class="p">}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span></code></pre>
+      <div class="tip"><b>💡 Clave:</b> <code>stack_panel</code> horizontal = columnas. Dentro de cada columna, otro <code>stack_panel</code> vertical = filas. Anidar paneles así es como se construye CUALQUIER layout en JSON UI.</div>
+      <div class="note"><b>📝 Texto multilínea:</b> en un <code>label</code> usa la propiedad <code>"text"</code> con saltos automáticos al fijar un <code>size</code> ancho concreto. Para forzar salto de línea manual escribe <code>\n</code> dentro del texto.</div>
+    </section>
+
+    <!-- 18 -->
+    <section id="tut-popup">
+      <h2><span class="num">18</span>Tutorial: Popup / Modal (estilo "Murder Mystery Packs")</h2>
+      <p>Un popup es una ventana flotante con: <b>barra de título + botón X</b>, una <b>imagen o galería</b>, un <b>texto</b> y un <b>botón de acción</b> abajo. Es de los menús más vistosos y junta todo lo aprendido.</p>
+
+      <div class="mc-scene">
+        <div class="mc-window" style="max-width:440px">
+          <div class="mc-titlebar"><h5>MURDER MYSTERY PACKS!</h5><span class="mc-x">✕</span></div>
+          <div class="mc-body">
+            <div class="mc-imgrid">
+              <div class="mc-imgrid-cell" style="background:#caa33a">🗡️</div>
+              <div class="mc-imgrid-cell" style="background:#7a3aca">🔮</div>
+              <div class="mc-imgrid-cell" style="background:#3aca6a">⚔️</div>
+              <div class="mc-imgrid-cell" style="background:#ca3a8a">🌸</div>
+            </div>
+            <div class="mc-desc" style="padding:12px 2px">Mejora tu experiencia de Murder Mystery con 5 packs nuevos. ¡Consíguelos por 660 Minecoins cada uno hoy!</div>
+            <div class="mc-btn cta">VIEW PACKS</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">Maqueta del resultado (recreación de tu imagen de referencia)</p>
+
+      <h3>1 · El esqueleto del popup (un <code>panel</code> con fondo)</h3>
+<pre><code><span class="p">{</span>
+  <span class="k">"namespace"</span><span class="p">:</span> <span class="s">"popup_packs"</span><span class="p">,</span>
+
+  <span class="k">"ventana"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"panel"</span><span class="p">,</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">320</span><span class="p">,</span> <span class="n">230</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"center"</span><span class="p">,</span>     <span class="c">// 👈 centrado en pantalla</span>
+    <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"center"</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+
+      <span class="c">// fondo oscuro de la ventana (9-slice para que no se deforme)</span>
+      <span class="p">{</span> <span class="k">"fondo"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span>
+        <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/dialog_background"</span><span class="p">,</span>
+        <span class="k">"nineslice_size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">8</span><span class="p">,</span> <span class="n">8</span><span class="p">,</span> <span class="n">8</span><span class="p">,</span> <span class="n">8</span> <span class="p">]</span><span class="p">,</span>
+        <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"100%"</span><span class="p">,</span> <span class="s">"100%"</span> <span class="p">]</span>
+      <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+
+      <span class="c">// el contenido va en un stack_panel vertical encima del fondo</span>
+      <span class="p">{</span> <span class="k">"contenido@popup_packs.contenido"</span><span class="p">:</span> <span class="p">{}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span><span class="p">,</span></code></pre>
+
+      <h3>2 · La barra de título con la X de cerrar</h3>
+<pre><code>  <span class="k">"barra_titulo"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"panel"</span><span class="p">,</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"100%"</span><span class="p">,</span> <span class="n">26</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="c">// título a la izquierda</span>
+      <span class="p">{</span> <span class="k">"titulo"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span>
+        <span class="k">"text"</span><span class="p">:</span> <span class="s">"MURDER MYSTERY PACKS!"</span><span class="p">,</span>
+        <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"left_middle"</span><span class="p">,</span>
+        <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"left_middle"</span><span class="p">,</span>
+        <span class="k">"offset"</span><span class="p">:</span> <span class="p">[</span> <span class="n">10</span><span class="p">,</span> <span class="n">0</span> <span class="p">]</span>
+      <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="c">// botón X a la derecha — hereda del botón de cerrar vanilla</span>
+      <span class="p">{</span> <span class="k">"cerrar@common.close_button"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"right_middle"</span><span class="p">,</span>
+        <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"right_middle"</span><span class="p">,</span>
+        <span class="k">"offset"</span><span class="p">:</span> <span class="p">[</span> <span class="n">-6</span><span class="p">,</span> <span class="n">0</span> <span class="p">]</span>
+      <span class="p">}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span><span class="p">,</span></code></pre>
+
+      <h3>3 · La galería de imágenes (un <code>grid</code> o <code>stack_panel</code>)</h3>
+<pre><code>  <span class="k">"galeria"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"stack_panel"</span><span class="p">,</span>
+    <span class="k">"orientation"</span><span class="p">:</span> <span class="s">"horizontal"</span><span class="p">,</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="s">"100%"</span><span class="p">,</span> <span class="n">90</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span> <span class="k">"pack1"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/pack_1"</span><span class="p">,</span> <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span><span class="s">"25%"</span><span class="p">,</span> <span class="s">"100%"</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"pack2"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/pack_2"</span><span class="p">,</span> <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span><span class="s">"25%"</span><span class="p">,</span> <span class="s">"100%"</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"pack3"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/pack_3"</span><span class="p">,</span> <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span><span class="s">"25%"</span><span class="p">,</span> <span class="s">"100%"</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"pack4"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/pack_4"</span><span class="p">,</span> <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span><span class="s">"25%"</span><span class="p">,</span> <span class="s">"100%"</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span><span class="p">,</span></code></pre>
+
+      <h3>4 · El botón de acción "VIEW PACKS"</h3>
+<pre><code>  <span class="k">"boton_ver"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"type"</span><span class="p">:</span> <span class="s">"button"</span><span class="p">,</span>
+    <span class="k">"size"</span><span class="p">:</span> <span class="p">[</span> <span class="n">120</span><span class="p">,</span> <span class="n">28</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"bottom_middle"</span><span class="p">,</span>
+    <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"bottom_middle"</span><span class="p">,</span>
+    <span class="k">"offset"</span><span class="p">:</span> <span class="p">[</span> <span class="n">0</span><span class="p">,</span> <span class="n">-12</span> <span class="p">]</span><span class="p">,</span>
+    <span class="k">"default_control"</span><span class="p">:</span> <span class="s">"normal"</span><span class="p">,</span>
+    <span class="k">"hover_control"</span><span class="p">:</span> <span class="s">"hover"</span><span class="p">,</span>
+    <span class="k">"controls"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span> <span class="k">"normal"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/button_green"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"hover"</span><span class="p">:</span>  <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"image"</span><span class="p">,</span> <span class="k">"texture"</span><span class="p">:</span> <span class="s">"textures/ui/button_green_hover"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span> <span class="k">"texto"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"label"</span><span class="p">,</span> <span class="k">"text"</span><span class="p">:</span> <span class="s">"VIEW PACKS"</span><span class="p">,</span> <span class="k">"anchor_from"</span><span class="p">:</span> <span class="s">"center"</span><span class="p">,</span> <span class="k">"anchor_to"</span><span class="p">:</span> <span class="s">"center"</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span></code></pre>
+
+      <div class="note"><b>📝 Cómo encaja todo:</b> el <code>panel "ventana"</code> es la caja. Dentro pones, apilados con un <code>stack_panel</code> vertical: <code>barra_titulo</code> → <code>galeria</code> → texto → <code>boton_ver</code>. Cada pieza la viste por separado arriba; aquí solo las ordenas.</div>
+      <div class="warn"><b>⚠️ Las texturas son de ejemplo.</b> Rutas como <code>textures/ui/pack_1</code> debes crearlas tú (poner tus .png en esa carpeta del pack). El juego no las trae.</div>
+    </section>
+
+    <!-- 19 -->
+    <section id="errores">
+      <h2><span class="num">19</span>Errores comunes (y cómo evitarlos)</h2>
+      <ul class="clean">
+        <li><b>Coma final.</b> JSON no permite una coma después del último elemento de una lista u objeto. <code>[1, 2, 3,]</code> ❌</li>
+        <li><b>Color en 0–255.</b> Recuerda: el color va de <code>0.0</code> a <code>1.0</code>.</li>
+        <li><b>Extensión en la textura.</b> Va <code>"textures/ui/heart"</code>, NO <code>"...heart.png"</code>.</li>
+        <li><b>Olvidar el <code>type</code>.</b> Sin él, el elemento no se dibuja.</li>
+        <li><b>namespace equivocado.</b> Para tocar el HUD el namespace debe ser <code>hud</code> y el screen <code>hud_screen</code>.</li>
+        <li><b>Confundir <code>anchor_from</code> y <code>anchor_to</code>.</b> Repite el mantra de la sección 8.</li>
+        <li><b>Inventar bindings.</b> Solo existen los que el juego provee; revisa los archivos vanilla.</li>
+      </ul>
+    </section>
+
+    <!-- 17 -->
+    <section id="recursos">
+      <h2><span class="num">20</span>Recursos para seguir</h2>
+      <div class="grid2">
+        <div class="card">
+          <h4>📚 Documentación</h4>
+          <ul class="clean">
+            <li><a href="https://wiki.bedrock.dev/json-ui/json-ui-intro" target="_blank">Wiki de Bedrock — JSON UI</a></li>
+            <li><a href="https://wiki.bedrock.dev/json-ui/json-ui-documentation" target="_blank">Referencia completa de propiedades</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🗂️ Archivos de referencia</h4>
+          <ul class="clean">
+            <li><a href="https://github.com/Mojang/bedrock-samples" target="_blank">Mojang/bedrock-samples</a> (UI vanilla)</li>
+            <li>Carpeta <code>resource_pack/ui/</code> dentro de ese repo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip"><b>💡 El mejor método para aprender:</b> abre los archivos vanilla del juego, busca un elemento que te guste, cópialo y ve cambiando valores uno a uno para ver qué hace cada cosa. Aprenderás más en una tarde así que leyendo mil teorías.</div>
+    </section>
+
+    <footer>
+      <p class="pixel">⛏️ Hecho para aprender JSON UI de Minecraft Bedrock</p>
+      <p>Guía educativa basada en la documentación de wiki.bedrock.dev · No afiliada con Mojang/Microsoft.</p>
+    </footer>
+  </main>
+</div>
+
+<a href="#" class="toplink" title="Volver arriba">↑</a>
+
+<script>
+  // Cerrar el menú lateral al hacer clic en un enlace (móvil)
+  document.querySelectorAll('nav.side a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.querySelector('nav.side').classList.remove('open');
+    });
+  });
+
+  // Resaltar la sección activa en el menú al hacer scroll
+  var links = Array.from(document.querySelectorAll('nav.side a'));
+  var map = {};
+  links.forEach(function(l){ map[l.getAttribute('href').slice(1)] = l; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.style.color=''; l.style.borderLeftColor=''; });
+        var active = map[e.target.id];
+        if(active){
+          active.style.color = '#e7e9ee';
+          active.style.borderLeftColor = '#5fbf3f';
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('section').forEach(function(s){ obs.observe(s); });
+</script>
+</body>
+</html>
